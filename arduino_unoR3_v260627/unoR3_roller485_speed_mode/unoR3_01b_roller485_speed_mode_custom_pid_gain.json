@@ -1,0 +1,289 @@
+{
+  "metadata": {
+    "app_name": "controlcanvas",
+    "app_version": "v260627",
+    "release_stage": "beta",
+    "model_name": "uno01b_roller485_speed_mode_custom_pid_gain",
+    "schema_version": 1
+  },
+  "settings": {
+    "target_platform": "arduino_uno",
+    "generated_language": "arduino_cpp",
+    "sample_time_sec": 0.005,
+    "timer_period_us": 5000,
+    "monitor_decimation": 1,
+    "serial_send_period_ms": 5,
+    "numeric_type": "float",
+    "run_mode": "tuner",
+    "tuner_transport": "usb_serial"
+  },
+  "blocks": [
+    {
+      "id": "block_427",
+      "type": "roller_i2c_write",
+      "name": "Roller I2C Write: speed",
+      "position": {
+        "x": 276,
+        "y": 108
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "mode": "speed",
+        "i2c_address": "0x64",
+        "command_min": -1200,
+        "command_max": 1200,
+        "i2c_bus": "i2c0",
+        "i2c_order": 100,
+        "startup_retry_ms": 0,
+        "motor_enable_input": false,
+        "current_limit_mA": 500,
+        "stall_protection": true,
+        "motor_off_on_stall": true,
+        "output_stall_latched": false
+      }
+    },
+    {
+      "id": "block_428",
+      "type": "roller_i2c_read",
+      "name": "Roller I2C Read: speed mode",
+      "position": {
+        "x": 36,
+        "y": 204
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "i2c_address": "0x64",
+        "read_type": "speed_readback",
+        "subtract_initial_offset": true,
+        "i2c_bus": "i2c0",
+        "i2c_order": 100
+      }
+    },
+    {
+      "id": "block_430",
+      "type": "rectangular_pulse",
+      "name": "Rectangular Pulse",
+      "position": {
+        "x": 36,
+        "y": 108
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "high_value": 100,
+        "high_value_tunable": false,
+        "low_value": 0,
+        "low_value_tunable": false,
+        "period_sec": 2,
+        "period_sec_tunable": false,
+        "duty_percent": 50,
+        "duty_percent_tunable": false,
+        "phase_percent": 0,
+        "phase_percent_tunable": false
+      }
+    },
+    {
+      "id": "block_431",
+      "type": "scope",
+      "name": "Output",
+      "position": {
+        "x": 276,
+        "y": 204
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      }
+    },
+    {
+      "id": "block_432",
+      "type": "scope",
+      "name": "Reference",
+      "position": {
+        "x": 276,
+        "y": 12
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      }
+    },
+    {
+      "id": "block_2418",
+      "type": "roller_i2c_param",
+      "name": "Roller I2C Param (P:2, I:0, D:850)",
+      "position": {
+        "x": 156,
+        "y": 312
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "i2c_bus": "i2c0",
+        "i2c_address": "0x64",
+        "i2c_order": 100,
+        "startup_retry_ms": 0,
+        "param_type": "speed_pid",
+        "tunable": false,
+        "kp": 2,
+        "kp_expression": "2",
+        "ki": 0,
+        "ki_expression": "0",
+        "kd": 850,
+        "kd_expression": "850"
+      }
+    },
+    {
+      "id": "block_2474",
+      "type": "note",
+      "name": "Note",
+      "position": {
+        "x": 378,
+        "y": 312
+      },
+      "size": {
+        "width": 276,
+        "height": 96
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "text": "Select ControlCanvas v260627 for Arduino Uno",
+        "font_size": 18,
+        "color": "mauve"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_441",
+      "from": {
+        "block_id": "block_430",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_427",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_442",
+      "from": {
+        "block_id": "block_428",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_431",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_443",
+      "from": {
+        "block_id": "block_430",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_432",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    }
+  ],
+  "annotations": [],
+  "ui_state": {
+    "zoom_by_scope": {
+      "root": 1
+    }
+  }
+}

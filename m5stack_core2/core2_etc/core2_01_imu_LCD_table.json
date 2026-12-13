@@ -1,0 +1,626 @@
+{
+  "metadata": {
+    "app_name": "controlcanvas",
+    "app_version": "v260928",
+    "release_stage": "beta",
+    "model_name": "core2_01_imu_LCD_table",
+    "schema_version": 1
+  },
+  "settings": {
+    "target_platform": "custom_board:block_2563",
+    "generated_language": "arduino_cpp",
+    "sample_time_sec": 0.01,
+    "timer_period_us": 10000,
+    "monitor_decimation": 1,
+    "serial_send_period_ms": 10,
+    "run_mode": "tuner",
+    "tuner_transport": "usb_serial",
+    "numeric_type": "float"
+  },
+  "blocks": [
+    {
+      "id": "block_2500",
+      "type": "imu_read",
+      "name": "M5 IMU Read",
+      "position": {
+        "x": 36,
+        "y": 120
+      },
+      "size": {
+        "width": 144,
+        "height": 144
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "ax",
+            "kind": "output"
+          },
+          {
+            "id": "out2",
+            "name": "ay",
+            "kind": "output"
+          },
+          {
+            "id": "out3",
+            "name": "az",
+            "kind": "output"
+          },
+          {
+            "id": "out4",
+            "name": "gx",
+            "kind": "output"
+          },
+          {
+            "id": "out5",
+            "name": "gy",
+            "kind": "output"
+          },
+          {
+            "id": "out6",
+            "name": "gz",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {},
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        },
+        "out2": {
+          "kind": "scalar"
+        },
+        "out3": {
+          "kind": "scalar"
+        },
+        "out4": {
+          "kind": "scalar"
+        },
+        "out5": {
+          "kind": "scalar"
+        },
+        "out6": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2501",
+      "type": "m5_lcd_table",
+      "name": "M5 LCD Table",
+      "position": {
+        "x": 288,
+        "y": 120
+      },
+      "size": {
+        "width": 144,
+        "height": 144
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "accel_x [G]",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "accel_y [G]",
+            "kind": "input"
+          },
+          {
+            "id": "in3",
+            "name": "accel_z [G]",
+            "kind": "input"
+          },
+          {
+            "id": "in4",
+            "name": "gyro_x [deg/s]",
+            "kind": "input"
+          },
+          {
+            "id": "in5",
+            "name": "gyro_y [deg/s]",
+            "kind": "input"
+          },
+          {
+            "id": "in6",
+            "name": "gyro_z [deg/s]",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "title": "ControlCanvas",
+        "label1": "accel_x [G]",
+        "label2": "accel_y [G]",
+        "label3": "accel_z [G]",
+        "label4": "gyro_x [deg/s]",
+        "label5": "gyro_y [deg/s]",
+        "label6": "gyro_z [deg/s]",
+        "font_size": 2,
+        "update_decimation": 1,
+        "show_battery_status": false
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        },
+        "in3": {
+          "kind": "scalar"
+        },
+        "in4": {
+          "kind": "scalar"
+        },
+        "in5": {
+          "kind": "scalar"
+        },
+        "in6": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2502",
+      "type": "scope",
+      "name": "Scope",
+      "position": {
+        "x": 408,
+        "y": 12
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "vector",
+          "length": 3
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2503",
+      "type": "scope",
+      "name": "Scope 2",
+      "position": {
+        "x": 408,
+        "y": 300
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 2
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "vector",
+          "length": 3
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2504",
+      "type": "mux",
+      "name": "Mux",
+      "position": {
+        "x": 288,
+        "y": 12
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "in2",
+            "kind": "input"
+          },
+          {
+            "id": "in3",
+            "name": "in3",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "input_count": 3
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        },
+        "in3": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "vector",
+          "length": 3
+        }
+      }
+    },
+    {
+      "id": "block_2505",
+      "type": "mux",
+      "name": "Mux 2",
+      "position": {
+        "x": 288,
+        "y": 300
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "in2",
+            "kind": "input"
+          },
+          {
+            "id": "in3",
+            "name": "in3",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "input_count": 3
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        },
+        "in3": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "vector",
+          "length": 3
+        }
+      }
+    },
+    {
+      "id": "block_2563",
+      "type": "custom_board",
+      "name": "Custom Board (M5Stack Core2)",
+      "position": {
+        "x": 36,
+        "y": 12
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "custom_board_schema_version": 2,
+        "label": "Custom Board",
+        "backend_id": "esp32_arduino",
+        "fqbn": "m5stack:esp32:m5stack_core2",
+        "upload_port_mode": "serial",
+        "analog_read_pins": "35, 36",
+        "digital_read_pins": "13, 14, 19, 25, 26, 27, 35, 36",
+        "digital_write_pins": "13, 14, 19, 25, 26, 27",
+        "pwm_pins": "13, 14, 19, 25, 26",
+        "dac_pins": "25, 26",
+        "rc_servo_enabled": false,
+        "rc_servo_driver_id": "",
+        "servo_pins": "",
+        "i2c0_enabled": true,
+        "i2c1_enabled": false,
+        "i2c0_sda_pin": "",
+        "i2c0_scl_pin": "",
+        "i2c1_sda_pin": "",
+        "i2c1_scl_pin": "",
+        "m5unified_enabled": true,
+        "bluetooth_spp_enabled": false,
+        "bluetooth_spp_device_name": "ControlCanvas-M5",
+        "spi_enabled": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_2670",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2501",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2671",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out2"
+      },
+      "to": {
+        "block_id": "block_2501",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2672",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out3"
+      },
+      "to": {
+        "block_id": "block_2501",
+        "port_id": "in3"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2673",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out4"
+      },
+      "to": {
+        "block_id": "block_2501",
+        "port_id": "in4"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2674",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out5"
+      },
+      "to": {
+        "block_id": "block_2501",
+        "port_id": "in5"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2675",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out6"
+      },
+      "to": {
+        "block_id": "block_2501",
+        "port_id": "in6"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2676",
+      "from": {
+        "block_id": "block_2504",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2502",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2677",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2504",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2678",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out2"
+      },
+      "to": {
+        "block_id": "block_2504",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2679",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out3"
+      },
+      "to": {
+        "block_id": "block_2504",
+        "port_id": "in3"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2680",
+      "from": {
+        "block_id": "block_2505",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2503",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2681",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out4"
+      },
+      "to": {
+        "block_id": "block_2505",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2682",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out5"
+      },
+      "to": {
+        "block_id": "block_2505",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2683",
+      "from": {
+        "block_id": "block_2500",
+        "port_id": "out6"
+      },
+      "to": {
+        "block_id": "block_2505",
+        "port_id": "in3"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    }
+  ],
+  "annotations": [],
+  "ui_state": {
+    "zoom_by_scope": {
+      "root": 1
+    }
+  }
+}

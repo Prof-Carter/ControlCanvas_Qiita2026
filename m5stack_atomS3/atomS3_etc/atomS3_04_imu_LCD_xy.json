@@ -1,0 +1,439 @@
+{
+  "metadata": {
+    "app_name": "controlcanvas",
+    "app_version": "v260928",
+    "release_stage": "beta",
+    "model_name": "atom04_imu_LCD_xy",
+    "schema_version": 1
+  },
+  "settings": {
+    "target_platform": "m5stack_atoms3",
+    "generated_language": "arduino_cpp",
+    "sample_time_sec": 0.005,
+    "timer_period_us": 5000,
+    "monitor_decimation": 1,
+    "serial_send_period_ms": 5,
+    "run_mode": "tuner",
+    "tuner_transport": "usb_serial",
+    "numeric_type": "float"
+  },
+  "blocks": [
+    {
+      "id": "block_2555",
+      "type": "imu_read",
+      "name": "M5 IMU Read",
+      "position": {
+        "x": 12,
+        "y": 84
+      },
+      "size": {
+        "width": 144,
+        "height": 144
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "ax",
+            "kind": "output"
+          },
+          {
+            "id": "out2",
+            "name": "ay",
+            "kind": "output"
+          },
+          {
+            "id": "out3",
+            "name": "az",
+            "kind": "output"
+          },
+          {
+            "id": "out4",
+            "name": "gx",
+            "kind": "output"
+          },
+          {
+            "id": "out5",
+            "name": "gy",
+            "kind": "output"
+          },
+          {
+            "id": "out6",
+            "name": "gz",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {}
+    },
+    {
+      "id": "block_2556",
+      "type": "m5_lcd_xy_graph",
+      "name": "M5 LCD XY Graph",
+      "position": {
+        "x": 348,
+        "y": 156
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "x",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "y",
+            "kind": "input"
+          },
+          {
+            "id": "in3",
+            "name": "clear",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "title": "XY Graph",
+        "x_min": -90,
+        "x_max": 90,
+        "y_min": -90,
+        "y_max": 90,
+        "trace_mode": "current_only",
+        "point_size": 7,
+        "update_decimation": 1
+      }
+    },
+    {
+      "id": "block_2557",
+      "type": "note",
+      "name": "Note",
+      "position": {
+        "x": 510,
+        "y": 156
+      },
+      "size": {
+        "width": 180,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "text": "trace_mode\n--> select \"current_only\"",
+        "font_size": 12,
+        "color": "mauve"
+      }
+    },
+    {
+      "id": "block_2558",
+      "type": "scope",
+      "name": "Scope (h-angle)",
+      "position": {
+        "x": 348,
+        "y": 36
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      }
+    },
+    {
+      "id": "block_2559",
+      "type": "scope",
+      "name": "Scope (v-angle)",
+      "position": {
+        "x": 348,
+        "y": 276
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      }
+    },
+    {
+      "id": "block_2560",
+      "type": "integrator",
+      "name": "Integrator (gy)",
+      "position": {
+        "x": 192,
+        "y": 84
+      },
+      "size": {
+        "width": 96,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "u",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "initial_value": 0,
+        "initial_value_expression": "0",
+        "time_domain": "continuous",
+        "discretization_method": "zoh",
+        "discrete_method": "forward_euler",
+        "reset_enabled": false,
+        "use_shared_state": false,
+        "shared_state_name": ""
+      }
+    },
+    {
+      "id": "block_2561",
+      "type": "integrator",
+      "name": "Integrator (gx)",
+      "position": {
+        "x": 96,
+        "y": 276
+      },
+      "size": {
+        "width": 96,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "u",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "initial_value": 0,
+        "initial_value_expression": "0",
+        "time_domain": "continuous",
+        "discretization_method": "zoh",
+        "discrete_method": "forward_euler",
+        "reset_enabled": false,
+        "use_shared_state": false,
+        "shared_state_name": ""
+      }
+    },
+    {
+      "id": "block_2562",
+      "type": "gain",
+      "name": "Gain",
+      "position": {
+        "x": 216,
+        "y": 276
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "gain": -1,
+        "gain_expression": "-1",
+        "operation_mode": "elementwise",
+        "gain_tunable": false
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_2753",
+      "from": {
+        "block_id": "block_2560",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2556",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2754",
+      "from": {
+        "block_id": "block_2560",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2558",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2755",
+      "from": {
+        "block_id": "block_2555",
+        "port_id": "out5"
+      },
+      "to": {
+        "block_id": "block_2560",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2756",
+      "from": {
+        "block_id": "block_2561",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2562",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2757",
+      "from": {
+        "block_id": "block_2562",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2559",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2758",
+      "from": {
+        "block_id": "block_2555",
+        "port_id": "out4"
+      },
+      "to": {
+        "block_id": "block_2561",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [
+          {
+            "x": 216,
+            "y": 204
+          },
+          {
+            "x": 192,
+            "y": 240
+          },
+          {
+            "x": 96,
+            "y": 264
+          },
+          {
+            "x": 60,
+            "y": 288
+          }
+        ],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2759",
+      "from": {
+        "block_id": "block_2562",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2556",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    }
+  ],
+  "annotations": [],
+  "ui_state": {
+    "zoom_by_scope": {
+      "root": 1
+    }
+  }
+}

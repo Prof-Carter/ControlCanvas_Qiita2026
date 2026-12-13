@@ -1,0 +1,929 @@
+{
+  "metadata": {
+    "app_name": "controlcanvas",
+    "app_version": "v260928",
+    "release_stage": "beta",
+    "model_name": "core2_03a_roller485_pidcont_speed_mode_default_pid_gain_LCD",
+    "schema_version": 1
+  },
+  "settings": {
+    "target_platform": "custom_board:block_2571",
+    "generated_language": "arduino_cpp",
+    "sample_time_sec": 0.005,
+    "timer_period_us": 5000,
+    "monitor_decimation": 1,
+    "serial_send_period_ms": 5,
+    "numeric_type": "float",
+    "run_mode": "tuner",
+    "tuner_transport": "usb_serial"
+  },
+  "blocks": [
+    {
+      "id": "block_430",
+      "type": "rectangular_pulse",
+      "name": "Rectangular Pulse",
+      "position": {
+        "x": 48,
+        "y": 120
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "high_value": 90,
+        "high_value_tunable": false,
+        "low_value": 0,
+        "low_value_tunable": false,
+        "period_sec": 2,
+        "period_sec_tunable": false,
+        "duty_percent": 50,
+        "duty_percent_tunable": false,
+        "phase_percent": 0,
+        "phase_percent_tunable": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2434",
+      "type": "subsystem",
+      "name": "Subsystem (speed mode)",
+      "position": {
+        "x": 456,
+        "y": 132
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "Inport",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "Outport",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "submodel": {
+          "metadata": {
+            "app_name": "controlcanvas",
+            "app_version": "v260928",
+            "release_stage": "beta",
+            "model_name": "subsystem_model",
+            "schema_version": 1
+          },
+          "settings": {
+            "target_platform": "custom_board:block_2571",
+            "generated_language": "arduino_cpp",
+            "sample_time_sec": 0.005,
+            "timer_period_us": 5000,
+            "monitor_decimation": 1,
+            "serial_send_period_ms": 5,
+            "numeric_type": "float",
+            "run_mode": "tuner",
+            "tuner_transport": "usb_serial"
+          },
+          "blocks": [
+            {
+              "id": "block_427",
+              "type": "roller_i2c_write",
+              "name": "Roller I2C Write: speed mode",
+              "position": {
+                "x": 132,
+                "y": 24
+              },
+              "size": {
+                "width": 144,
+                "height": 72
+              },
+              "orientation": 0,
+              "ports": {
+                "inputs": [
+                  {
+                    "id": "in1",
+                    "name": "in1",
+                    "kind": "input"
+                  }
+                ],
+                "outputs": []
+              },
+              "parameters": {
+                "mode": "speed",
+                "i2c_address": "0x64",
+                "command_min": -1200,
+                "command_max": 1200,
+                "i2c_bus": "i2c0",
+                "i2c_order": 100,
+                "startup_retry_ms": 0,
+                "motor_enable_input": false,
+                "current_limit_mA": 500,
+                "stall_protection": true,
+                "motor_off_on_stall": true,
+                "output_stall_latched": false
+              },
+              "compiled_input_signal_shapes": {
+                "in1": {
+                  "kind": "scalar"
+                }
+              },
+              "compiled_output_signal_shapes": {}
+            },
+            {
+              "id": "block_428",
+              "type": "roller_i2c_read",
+              "name": "Roller I2C Read: angle",
+              "position": {
+                "x": 132,
+                "y": 132
+              },
+              "size": {
+                "width": 144,
+                "height": 72
+              },
+              "orientation": 0,
+              "ports": {
+                "inputs": [],
+                "outputs": [
+                  {
+                    "id": "out1",
+                    "name": "out1",
+                    "kind": "output"
+                  }
+                ]
+              },
+              "parameters": {
+                "i2c_address": "0x64",
+                "read_type": "position_readback",
+                "subtract_initial_offset": true,
+                "i2c_bus": "i2c0",
+                "i2c_order": 100
+              },
+              "compiled_input_signal_shapes": {},
+              "compiled_output_signal_shapes": {
+                "out1": {
+                  "kind": "scalar"
+                }
+              }
+            },
+            {
+              "id": "block_2435",
+              "type": "subsystem_inport",
+              "name": "Inport",
+              "position": {
+                "x": 24,
+                "y": 36
+              },
+              "size": {
+                "width": 48,
+                "height": 48
+              },
+              "orientation": 0,
+              "ports": {
+                "inputs": [],
+                "outputs": [
+                  {
+                    "id": "out1",
+                    "name": "out1",
+                    "kind": "output"
+                  }
+                ]
+              },
+              "parameters": {
+                "interface_index": 1
+              },
+              "compiled_input_signal_shapes": {},
+              "compiled_output_signal_shapes": {
+                "out1": {
+                  "kind": "scalar"
+                }
+              }
+            },
+            {
+              "id": "block_2436",
+              "type": "subsystem_outport",
+              "name": "Outport",
+              "position": {
+                "x": 324,
+                "y": 144
+              },
+              "size": {
+                "width": 48,
+                "height": 48
+              },
+              "orientation": 0,
+              "ports": {
+                "inputs": [
+                  {
+                    "id": "in1",
+                    "name": "in1",
+                    "kind": "input"
+                  }
+                ],
+                "outputs": []
+              },
+              "parameters": {
+                "interface_index": 1
+              },
+              "compiled_input_signal_shapes": {
+                "in1": {
+                  "kind": "scalar"
+                }
+              },
+              "compiled_output_signal_shapes": {}
+            }
+          ],
+          "connections": [
+            {
+              "id": "conn_2621",
+              "from": {
+                "block_id": "block_428",
+                "port_id": "out1"
+              },
+              "to": {
+                "block_id": "block_2436",
+                "port_id": "in1"
+              },
+              "routing": {
+                "points": [],
+                "style": "smooth"
+              }
+            },
+            {
+              "id": "conn_2622",
+              "from": {
+                "block_id": "block_2435",
+                "port_id": "out1"
+              },
+              "to": {
+                "block_id": "block_427",
+                "port_id": "in1"
+              },
+              "routing": {
+                "points": [],
+                "style": "smooth"
+              }
+            }
+          ],
+          "annotations": []
+        },
+        "execution_target": "both"
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2437",
+      "type": "sum",
+      "name": "Sum",
+      "position": {
+        "x": 240,
+        "y": 132
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "+",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "-",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "input_count": 2,
+        "signs": "+-"
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2438",
+      "type": "gain",
+      "name": "Gain",
+      "position": {
+        "x": 348,
+        "y": 132
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "gain": 1,
+        "gain_expression": "1",
+        "operation_mode": "elementwise",
+        "gain_tunable": true
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2439",
+      "type": "scope",
+      "name": "Scope",
+      "position": {
+        "x": 792,
+        "y": 120
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "vector",
+          "length": 2
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2440",
+      "type": "mux",
+      "name": "Mux",
+      "position": {
+        "x": 672,
+        "y": 120
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "in2",
+            "kind": "input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "input_count": 2
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "vector",
+          "length": 2
+        }
+      }
+    },
+    {
+      "id": "block_2441",
+      "type": "from",
+      "name": "From",
+      "position": {
+        "x": 528,
+        "y": 36
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "tag": "ref",
+        "visibility": "local"
+      },
+      "compiled_input_signal_shapes": {
+        "__tag_in": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2442",
+      "type": "to",
+      "name": "To",
+      "position": {
+        "x": 240,
+        "y": 36
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "tag": "ref",
+        "visibility": "local"
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2466",
+      "type": "roller_i2c_param",
+      "name": "Roller I2C Param (default)",
+      "position": {
+        "x": 48,
+        "y": 276
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "i2c_bus": "i2c0",
+        "i2c_address": "0x64",
+        "i2c_order": 100,
+        "startup_retry_ms": 0,
+        "param_type": "speed_pid",
+        "tunable": false,
+        "kp": 15,
+        "kp_expression": "15",
+        "ki": 0.0001,
+        "ki_expression": "0.0001",
+        "kd": 400,
+        "kd_expression": "400"
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2485",
+      "type": "m5_lcd_table",
+      "name": "M5 LCD Table",
+      "position": {
+        "x": 792,
+        "y": 258
+      },
+      "size": {
+        "width": 144,
+        "height": 180
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "ref [deg]",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "angle [deg]",
+            "kind": "input"
+          },
+          {
+            "id": "in3",
+            "name": "---",
+            "kind": "input"
+          },
+          {
+            "id": "in4",
+            "name": "---",
+            "kind": "input"
+          },
+          {
+            "id": "in5",
+            "name": "---",
+            "kind": "input"
+          },
+          {
+            "id": "in6",
+            "name": "---",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "title": "ControlCanvas",
+        "label1": "ref [deg]",
+        "label2": "angle [deg]",
+        "label3": "---",
+        "label4": "---",
+        "label5": "---",
+        "label6": "---",
+        "font_size": 2,
+        "update_decimation": 1,
+        "show_battery_status": true
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        },
+        "in3": null,
+        "in4": null,
+        "in5": null,
+        "in6": null
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2486",
+      "type": "from",
+      "name": "From 2",
+      "position": {
+        "x": 624,
+        "y": 276
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "tag": "ref",
+        "visibility": "local"
+      },
+      "compiled_input_signal_shapes": {
+        "__tag_in": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2571",
+      "type": "custom_board",
+      "name": "Custom Board (M5Stack Core2)",
+      "position": {
+        "x": 48,
+        "y": 372
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "custom_board_schema_version": 2,
+        "label": "Custom Board",
+        "backend_id": "esp32_arduino",
+        "fqbn": "m5stack:esp32:m5stack_core2",
+        "upload_port_mode": "serial",
+        "analog_read_pins": "35, 36",
+        "digital_read_pins": "13, 14, 19, 25, 26, 27, 35, 36",
+        "digital_write_pins": "13, 14, 19, 25, 26, 27",
+        "pwm_pins": "13, 14, 19, 25, 26",
+        "dac_pins": "25, 26",
+        "rc_servo_enabled": false,
+        "rc_servo_driver_id": "",
+        "servo_pins": "",
+        "i2c0_enabled": true,
+        "i2c1_enabled": false,
+        "i2c0_sda_pin": "",
+        "i2c0_scl_pin": "",
+        "i2c1_sda_pin": "",
+        "i2c1_scl_pin": "",
+        "m5unified_enabled": true,
+        "bluetooth_spp_enabled": false,
+        "bluetooth_spp_device_name": "ControlCanvas-M5",
+        "spi_enabled": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_2624",
+      "from": {
+        "block_id": "block_430",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2437",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2625",
+      "from": {
+        "block_id": "block_2437",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2438",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2626",
+      "from": {
+        "block_id": "block_2438",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2434",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2627",
+      "from": {
+        "block_id": "block_2434",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2437",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [
+          {
+            "x": 612,
+            "y": 252
+          },
+          {
+            "x": 240,
+            "y": 252
+          }
+        ],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2628",
+      "from": {
+        "block_id": "block_2440",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2439",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2642",
+      "from": {
+        "block_id": "block_2434",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2440",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2643",
+      "from": {
+        "block_id": "block_2441",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2440",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2644",
+      "from": {
+        "block_id": "block_430",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2442",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2659",
+      "from": {
+        "block_id": "block_2486",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2485",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2660",
+      "from": {
+        "block_id": "block_2434",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2485",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    }
+  ],
+  "annotations": [],
+  "ui_state": {
+    "zoom_by_scope": {
+      "root": 0.6830134553650703,
+      "root::block_2434": 0.8264462809917354
+    },
+    "open_editor_tabs": [
+      [
+        "block_2434"
+      ]
+    ]
+  }
+}

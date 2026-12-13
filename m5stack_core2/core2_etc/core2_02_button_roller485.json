@@ -1,0 +1,441 @@
+{
+  "metadata": {
+    "app_name": "controlcanvas",
+    "app_version": "v260928",
+    "release_stage": "beta",
+    "model_name": "core2_02_button_roller485",
+    "schema_version": 1
+  },
+  "settings": {
+    "target_platform": "custom_board:block_2564",
+    "generated_language": "arduino_cpp",
+    "sample_time_sec": 0.005,
+    "timer_period_us": 5000,
+    "monitor_decimation": 1,
+    "serial_send_period_ms": 5,
+    "run_mode": "tuner",
+    "tuner_transport": "usb_serial",
+    "numeric_type": "float"
+  },
+  "blocks": [
+    {
+      "id": "block_2519",
+      "type": "m5_button_read",
+      "name": "M5 Button Read (A: toggle)",
+      "position": {
+        "x": 60,
+        "y": 156
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "button": "A",
+        "mode": "toggle",
+        "toggle_values": "[0,1]"
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2520",
+      "type": "roller_i2c_write",
+      "name": "Roller I2C Write: speed mode",
+      "position": {
+        "x": 276,
+        "y": 48
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "in2",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "i2c_bus": "i2c0",
+        "mode": "speed",
+        "i2c_address": "0x64",
+        "i2c_order": 100,
+        "startup_retry_ms": 0,
+        "motor_enable_input": true,
+        "command_min": -500,
+        "command_max": 500,
+        "current_limit_mA": 500,
+        "stall_protection": true,
+        "motor_off_on_stall": true,
+        "output_stall_latched": false
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2521",
+      "type": "roller_i2c_read",
+      "name": "Roller I2C Read: speed",
+      "position": {
+        "x": 60,
+        "y": 312
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "i2c_bus": "i2c0",
+        "i2c_address": "0x64",
+        "i2c_order": 100,
+        "read_type": "speed_readback",
+        "subtract_initial_offset": true
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2522",
+      "type": "constant",
+      "name": "Constant (ref)",
+      "position": {
+        "x": 108,
+        "y": 36
+      },
+      "size": {
+        "width": 96,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "out1",
+            "name": "out1",
+            "kind": "output"
+          }
+        ]
+      },
+      "parameters": {
+        "value": 60,
+        "value_expression": "60",
+        "value_tunable": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
+      }
+    },
+    {
+      "id": "block_2523",
+      "type": "scope",
+      "name": "Scope",
+      "position": {
+        "x": 276,
+        "y": 312
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "in1",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "subplot_index": 1
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2524",
+      "type": "m5_lcd_table",
+      "name": "M5 LCD Table",
+      "position": {
+        "x": 276,
+        "y": 156
+      },
+      "size": {
+        "width": 144,
+        "height": 120
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [
+          {
+            "id": "in1",
+            "name": "ref [rpm]",
+            "kind": "input"
+          },
+          {
+            "id": "in2",
+            "name": "speed [rpm]",
+            "kind": "input"
+          },
+          {
+            "id": "in3",
+            "name": "---",
+            "kind": "input"
+          },
+          {
+            "id": "in4",
+            "name": "---",
+            "kind": "input"
+          },
+          {
+            "id": "in5",
+            "name": "---",
+            "kind": "input"
+          },
+          {
+            "id": "in6",
+            "name": "---",
+            "kind": "input"
+          }
+        ],
+        "outputs": []
+      },
+      "parameters": {
+        "title": "ControlCanvas",
+        "label1": "ref [rpm]",
+        "label2": "speed [rpm]",
+        "label3": "---",
+        "label4": "---",
+        "label5": "---",
+        "label6": "---",
+        "font_size": 2,
+        "update_decimation": 1,
+        "show_battery_status": false
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        },
+        "in2": {
+          "kind": "scalar"
+        },
+        "in3": null,
+        "in4": null,
+        "in5": null,
+        "in6": null
+      },
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2525",
+      "type": "note",
+      "name": "Note",
+      "position": {
+        "x": 462,
+        "y": 180
+      },
+      "size": {
+        "width": 180,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "text": "Each click of Button A\n--> Motor ON/OFF\n",
+        "font_size": 12,
+        "color": "mauve"
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
+    },
+    {
+      "id": "block_2564",
+      "type": "custom_board",
+      "name": "Custom Board (M5Stack Core2)",
+      "position": {
+        "x": 480,
+        "y": 48
+      },
+      "size": {
+        "width": 144,
+        "height": 72
+      },
+      "orientation": 0,
+      "ports": {
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {
+        "custom_board_schema_version": 2,
+        "label": "Custom Board",
+        "backend_id": "esp32_arduino",
+        "fqbn": "m5stack:esp32:m5stack_core2",
+        "upload_port_mode": "serial",
+        "analog_read_pins": "35, 36",
+        "digital_read_pins": "13, 14, 19, 25, 26, 27, 35, 36",
+        "digital_write_pins": "13, 14, 19, 25, 26, 27",
+        "pwm_pins": "13, 14, 19, 25, 26",
+        "dac_pins": "25, 26",
+        "rc_servo_enabled": false,
+        "rc_servo_driver_id": "",
+        "servo_pins": "",
+        "i2c0_enabled": true,
+        "i2c1_enabled": false,
+        "i2c0_sda_pin": "",
+        "i2c0_scl_pin": "",
+        "i2c1_sda_pin": "",
+        "i2c1_scl_pin": "",
+        "m5unified_enabled": true,
+        "bluetooth_spp_enabled": false,
+        "bluetooth_spp_device_name": "ControlCanvas-M5",
+        "spi_enabled": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_2694",
+      "from": {
+        "block_id": "block_2522",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2520",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2695",
+      "from": {
+        "block_id": "block_2519",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2520",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2696",
+      "from": {
+        "block_id": "block_2521",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2523",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2697",
+      "from": {
+        "block_id": "block_2522",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2524",
+        "port_id": "in1"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    },
+    {
+      "id": "conn_2698",
+      "from": {
+        "block_id": "block_2521",
+        "port_id": "out1"
+      },
+      "to": {
+        "block_id": "block_2524",
+        "port_id": "in2"
+      },
+      "routing": {
+        "points": [],
+        "style": "smooth"
+      }
+    }
+  ],
+  "annotations": [],
+  "ui_state": {
+    "zoom_by_scope": {
+      "root": 1
+    }
+  }
+}
