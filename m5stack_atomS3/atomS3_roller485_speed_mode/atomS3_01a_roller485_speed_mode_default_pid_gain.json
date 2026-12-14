@@ -3,7 +3,7 @@
     "app_name": "controlcanvas",
     "app_version": "v260928",
     "release_stage": "beta",
-    "model_name": "atom01a_roller485_speed_mode_default_pid_gain",
+    "model_name": "atomS3_01a_roller485_speed_mode_default_pid_gain",
     "schema_version": 1
   },
   "settings": {
@@ -44,13 +44,13 @@
       "parameters": {
         "mode": "speed",
         "i2c_address": "0x64",
-        "command_min": -1200,
-        "command_max": 1200,
+        "command_min": -1000,
+        "command_max": 1000,
         "i2c_bus": "i2c0",
         "i2c_order": 100,
         "startup_retry_ms": 0,
         "motor_enable_input": false,
-        "current_limit_mA": 500,
+        "current_limit_mA": 1200,
         "stall_protection": true,
         "motor_off_on_stall": true,
         "output_stall_latched": false
