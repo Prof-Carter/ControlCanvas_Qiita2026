@@ -3,7 +3,7 @@
     "app_name": "controlcanvas",
     "app_version": "v260928",
     "release_stage": "beta",
-    "model_name": "mega01b_roller485_speed_mode_custom_pid_gain",
+    "model_name": "mega_01b_roller485_speed_mode_custom_pid_gain",
     "schema_version": 1
   },
   "settings": {
@@ -44,17 +44,23 @@
       "parameters": {
         "mode": "speed",
         "i2c_address": "0x64",
-        "command_min": -1200,
-        "command_max": 1200,
+        "command_min": -1000,
+        "command_max": 1000,
         "i2c_bus": "i2c0",
         "i2c_order": 100,
         "startup_retry_ms": 0,
         "motor_enable_input": false,
-        "current_limit_mA": 500,
+        "current_limit_mA": 1200,
         "stall_protection": true,
         "motor_off_on_stall": true,
         "output_stall_latched": false
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_428",
@@ -85,6 +91,12 @@
         "subtract_initial_offset": true,
         "i2c_bus": "i2c0",
         "i2c_order": 100
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
       }
     },
     {
@@ -121,6 +133,12 @@
         "duty_percent_tunable": false,
         "phase_percent": 0,
         "phase_percent_tunable": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
       }
     },
     {
@@ -148,7 +166,13 @@
       },
       "parameters": {
         "subplot_index": 1
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_432",
@@ -175,7 +199,13 @@
       },
       "parameters": {
         "subplot_index": 1
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2418",
@@ -207,7 +237,9 @@
         "ki_expression": "0",
         "kd": 850,
         "kd_expression": "850"
-      }
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
     }
   ],
   "connections": [
