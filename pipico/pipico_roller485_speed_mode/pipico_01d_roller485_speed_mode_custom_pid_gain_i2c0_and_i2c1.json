@@ -3,7 +3,7 @@
     "app_name": "controlcanvas",
     "app_version": "v260928",
     "release_stage": "beta",
-    "model_name": "pipico02b_roller485_speed_mode_custom_pid_gain_i2c0_and_i2c1",
+    "model_name": "pipico_01d_roller485_speed_mode_custom_pid_gain_i2c0_and_i2c1",
     "schema_version": 1
   },
   "settings": {
@@ -44,17 +44,23 @@
       "parameters": {
         "mode": "speed",
         "i2c_address": "0x64",
-        "command_min": -1200,
-        "command_max": 1200,
+        "command_min": -1000,
+        "command_max": 1000,
         "i2c_bus": "i2c0",
         "i2c_order": 100,
         "startup_retry_ms": 0,
         "motor_enable_input": false,
-        "current_limit_mA": 500,
+        "current_limit_mA": 1200,
         "stall_protection": true,
         "motor_off_on_stall": true,
         "output_stall_latched": false
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_428",
@@ -85,6 +91,12 @@
         "subtract_initial_offset": true,
         "i2c_bus": "i2c0",
         "i2c_order": 100
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
       }
     },
     {
@@ -121,6 +133,12 @@
         "duty_percent_tunable": false,
         "phase_percent": 0,
         "phase_percent_tunable": false
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
       }
     },
     {
@@ -148,7 +166,13 @@
       },
       "parameters": {
         "subplot_index": 1
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_432",
@@ -175,7 +199,13 @@
       },
       "parameters": {
         "subplot_index": 1
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2202",
@@ -198,7 +228,9 @@
         "text": "i2c0\nSDA：\n> GP0, GP4 (default), \n> GP8, GP12, GP16, GP20\nSCL：\n> GP1, GP5 (default), \n> GP9, GP13, GP17, GP21 GP21\n-----------------------------------\ni2c1\nSDA：\n> GP2, GP6, GP10, GP14, \n> GP18, GP26 (default)\nSCL：\n> GP3, GP7, GP11, GP15, \n> GP19, GP27 (default)",
         "font_size": 12,
         "color": "mauve"
-      }
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2413",
@@ -242,7 +274,9 @@
         "bluetooth_spp_device_name": "ControlCanvas-M5",
         "spi_enabled": false,
         "text": "i2c0"
-      }
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2414",
@@ -265,7 +299,9 @@
         "text": "i2c0 (default)\n--> SDA: GP4, SLC: GP5\ni2c1 (default)\n--> SDA: GP26, SLC: GP27\n",
         "font_size": 14,
         "color": "mauve"
-      }
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2415",
@@ -293,17 +329,23 @@
       "parameters": {
         "mode": "speed",
         "i2c_address": "0x64",
-        "command_min": -1200,
-        "command_max": 1200,
+        "command_min": -1000,
+        "command_max": 1000,
         "i2c_bus": "i2c1",
         "i2c_order": 100,
         "startup_retry_ms": 0,
         "motor_enable_input": false,
-        "current_limit_mA": 500,
+        "current_limit_mA": 1200,
         "stall_protection": true,
         "motor_off_on_stall": true,
         "output_stall_latched": false
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2416",
@@ -334,6 +376,12 @@
         "subtract_initial_offset": true,
         "i2c_bus": "i2c1",
         "i2c_order": 100
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {
+        "out1": {
+          "kind": "scalar"
+        }
       }
     },
     {
@@ -361,7 +409,13 @@
       },
       "parameters": {
         "subplot_index": 1
-      }
+      },
+      "compiled_input_signal_shapes": {
+        "in1": {
+          "kind": "scalar"
+        }
+      },
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2420",
@@ -393,14 +447,16 @@
         "ki_expression": "0",
         "kd": 850,
         "kd_expression": "850"
-      }
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
     },
     {
       "id": "block_2421",
       "type": "roller_i2c_param",
       "name": "Roller I2C Param (P:2, I:0, D:850 -> I2C1)",
       "position": {
-        "x": 456,
+        "x": 468,
         "y": 516
       },
       "size": {
@@ -425,7 +481,9 @@
         "ki_expression": "0",
         "kd": 850,
         "kd_expression": "850"
-      }
+      },
+      "compiled_input_signal_shapes": {},
+      "compiled_output_signal_shapes": {}
     }
   ],
   "connections": [
