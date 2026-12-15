@@ -3,11 +3,11 @@
     "app_name": "controlcanvas",
     "app_version": "v260928",
     "release_stage": "beta",
-    "model_name": "core2_02a_roller485_pidcont_speed_mode_default_pid_gain",
+    "model_name": "core2_02a_roller485_pcont_speed_mode_default_pid_gain",
     "schema_version": 1
   },
   "settings": {
-    "target_platform": "custom_board:block_2571",
+    "target_platform": "custom_board:block_3171",
     "generated_language": "arduino_cpp",
     "sample_time_sec": 0.005,
     "timer_period_us": 5000,
@@ -99,7 +99,7 @@
             "schema_version": 1
           },
           "settings": {
-            "target_platform": "custom_board:block_2571",
+            "target_platform": "custom_board:block_3171",
             "generated_language": "arduino_cpp",
             "sample_time_sec": 0.005,
             "timer_period_us": 5000,
@@ -596,7 +596,7 @@
       "compiled_output_signal_shapes": {}
     },
     {
-      "id": "block_2571",
+      "id": "block_3171",
       "type": "custom_board",
       "name": "Custom Board (M5Stack Core2)",
       "position": {
@@ -614,13 +614,13 @@
       },
       "parameters": {
         "custom_board_schema_version": 2,
-        "label": "Custom Board",
+        "label": "M5Stack Core2",
         "backend_id": "esp32_arduino",
         "fqbn": "m5stack:esp32:m5stack_core2",
         "upload_port_mode": "serial",
         "analog_read_pins": "35, 36",
-        "digital_read_pins": "13, 14, 19, 25, 26, 27, 35, 36",
-        "digital_write_pins": "13, 14, 19, 25, 26, 27",
+        "digital_read_pins": "13, 14, 19, 25-27, 35, 36",
+        "digital_write_pins": "13, 14, 19, 25-27",
         "pwm_pins": "13, 14, 19, 25, 26",
         "dac_pins": "25, 26",
         "rc_servo_enabled": false,
@@ -633,8 +633,8 @@
         "i2c1_sda_pin": "",
         "i2c1_scl_pin": "",
         "m5unified_enabled": true,
-        "bluetooth_spp_enabled": false,
-        "bluetooth_spp_device_name": "ControlCanvas-M5",
+        "bluetooth_spp_enabled": true,
+        "bluetooth_spp_device_name": "ControlCanvas-Core2",
         "spi_enabled": false
       },
       "compiled_input_signal_shapes": {},
